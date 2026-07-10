@@ -1,0 +1,19 @@
+# Исходники экспортов — сайт грузит только .webp
+img/white/*.png
+img/dark/*.png
+img/sol-cover.jpg
+img/sol-cover-white.png
+
+# Статик-запаски видео и черновики
+img/solmate-documents.png
+img/solmate-marketing.png
+img/Simple option.png
+img/Clean copy.png
+
+# Рабочие документы (не для публикации)
+case-structure.md
+
+# Системный мусор
+Thumbs.db
+desktop.ini
+.DS_Store
