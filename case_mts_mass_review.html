@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company-wide salary review at MTS | Timur Shuvaev</title>
+  <meta name="description" content="Detailed product case study: designing a new company-wide salary review product for the My Team HR platform.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f4">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="case_mts.html#services" class="header-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m0 0l7 7m-7-7l7-7"/></svg>
+        HR services
+      </a>
+      <div class="header-actions">
+        <nav class="header-nav">
+          <a href="https://www.linkedin.com/in/timur-shuvaev-a99b221b2/" target="_blank">LinkedIn</a>
+          <a href="https://t.me/easybreezu" target="_blank">Telegram</a>
+          <a href="mailto:Lunatik125@gmail.com">Email</a>
+        </nav>
+        <nav class="lang-switch" aria-label="Language"><a href="case_mts_mass_review_ru.html" lang="ru">RU</a><span aria-hidden="true">/</span><a href="case_mts_mass_review.html" lang="en" aria-current="page">ENG</a></nav>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article class="container--narrow">
+
+      <!-- ===== 1. HERO ===== -->
+      <section class="case-hero fade-in">
+        <div class="case-hero__label">Case studies · MTS · 2025</div>
+        <h1 class="case-hero__title">Company-wide salary review: budgets and salary decisions in one system.</h1>
+      </section>
+
+      <!-- ===== 2. КОМАНДА ===== -->
+      <section class="fade-in">
+        <div class="team-grid">
+          <div class="role-card">
+            <div class="role-card__avatars">
+              <span class="avatar avatar--photo" title="Alexey Zakharov"><img src="img/team-aleksey-zakharov.png" alt="Alexey Zakharov"></span>
+            </div>
+            <span class="role-card__title">Product</span>
+            <span class="role-card__value">Alexey Zakharov</span>
+          </div>
+          <div class="role-card">
+            <div class="role-card__avatars">
+              <span class="avatar avatar--photo" title="Varvara Mikhnova"><img src="img/team-varvara-mikhnova.png" alt="Varvara Mikhnova"></span>
+            </div>
+            <span class="role-card__title">Analytics</span>
+            <span class="role-card__value">Varvara Mikhnova</span>
+          </div>
+          <div class="role-card">
+            <div class="role-card__avatars">
+              <span class="avatar avatar--photo" title="Timur Shuvaev"><img src="img/team-timur.jpg" alt="Timur Shuvaev"></span>
+            </div>
+            <span class="role-card__title">Design</span>
+            <span class="role-card__value">Timur Shuvaev</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 3. МОЯ РОЛЬ ===== -->
+      <section class="fade-in">
+        <div class="role-block">
+          <div class="role-block__label">My role</div>
+          <div class="role-block__value">Lead Product Designer — from product structure and prototypes to UX research</div>
+        </div>
+      </section>
+
+      <!-- ===== 4. ЗАДАЧА ===== -->
+      <section class="case-section fade-in" id="mass-review">
+        <h2>Challenge</h2>
+        <p class="case-text">Design a company-wide salary review product for MTS where C&amp;B defines the rules and budget, HR oversees the process, and managers allocate funds through the organisational hierarchy and make salary decisions. I owned the product design from the ground up: architecture, prototypes, UX research and complex states.</p>
+      </section>
+
+      <!-- ===== 5. ПРОБЛЕМА ===== -->
+      <section class="case-section fade-in">
+        <h2>Problem</h2>
+        <p class="case-text">In a large corporation, the budget passed through many divisions and levels of the organisational hierarchy, but participants could not clearly see how much remained or where each division was in the process. Employees whose salaries had not been reviewed for more than two years could be missed. The company needed one product to manage salary changes at scale and control the process from budget allocation to final salary decisions.</p>
+      </section>
+
+      <!-- ===== 6. АНАЛИЗ КОНКУРЕНТОВ ===== -->
+      <section class="case-section fade-in">
+        <h2>Competitive analysis</h2>
+        <p class="case-text">I analysed Workday, Payscale, Salary.com CompAnalyst, Mercer WIN, HiBob, Pave and other products. I focused on product mechanics rather than visual style: cycle setup, rules, budget allocation and approval workflows.</p>
+        <p class="case-text"><strong>Typical cycle:</strong> strategy and budget → data → rules → manager proposals → hierarchical approval → new salaries and communication.</p>
+
+        <h3>Patterns shared by strong products</h3>
+        <ul>
+          <li>Budget context sits next to the decision: limits, spend, remaining funds and deviations are always visible.</li>
+          <li>Employee context appears in one row: salary, pay band, performance, history and market position.</li>
+          <li>Rules work as guardrails and guidance: the system flags exceptions before submission.</li>
+          <li>Approvals move from the bottom up: every level sees its scope, progress and disputed cases.</li>
+        </ul>
+
+        <div class="carousel carousel--references fade-in">
+          <div class="carousel__header">
+            <span class="carousel__title">References · scroll or use the arrows</span>
+            <div class="carousel__controls">
+              <button class="carousel__btn" type="button" data-carousel-prev="references" aria-label="Previous reference">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button class="carousel__btn" type="button" data-carousel-next="references" aria-label="Next reference">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="carousel__track" data-carousel-track="references" tabindex="0" aria-label="Reference carousel for company-wide salary review products">
+            <figure class="carousel__slide">
+              <img src="img/mts-mass-review-reference-01.png" width="1480" height="986" loading="lazy" alt="Barley reference: budget, raise reasons and employee position in the pay band" class="carousel__slide-media">
+              <figcaption class="carousel__slide-caption"><strong>Decision context</strong>Budget, raise reason, new salary and pay-band position appear in one row.</figcaption>
+            </figure>
+
+            <figure class="carousel__slide">
+              <img src="img/mts-mass-review-reference-02.png" width="2624" height="1440" loading="lazy" alt="Compensation-cycle reference: stages, budget and employee table" class="carousel__slide-media">
+              <figcaption class="carousel__slide-caption"><strong>Cycle progress</strong>Stages, deadlines, statuses and spend by compensation type are visible before opening the worksheet.</figcaption>
+            </figure>
+
+            <figure class="carousel__slide">
+              <img src="img/mts-mass-review-reference-03.png" width="2104" height="1184" loading="lazy" alt="Inspire reference: budget, warnings and compensation proposals" class="carousel__slide-media">
+              <figcaption class="carousel__slide-caption"><strong>Rules and exceptions</strong>Warnings appear next to the input so errors can be fixed before submission.</figcaption>
+            </figure>
+
+            <figure class="carousel__slide">
+              <img src="img/mts-mass-review-reference-04.png" width="2401" height="1351" loading="lazy" alt="Compensation-cycle reference: deadlines, team statuses and approval chains" class="carousel__slide-media">
+              <figcaption class="carousel__slide-caption"><strong>Approval hierarchy</strong>Deadlines, team status and the approval chain show where a decision currently sits.</figcaption>
+            </figure>
+
+            <figure class="carousel__slide">
+              <img src="img/mts-mass-review-reference-05.png" width="1000" height="750" loading="lazy" alt="Workday reference: budget and review-status overview by division" class="carousel__slide-media">
+              <figcaption class="carousel__slide-caption"><strong>Central oversight</strong>HR and C&amp;B see budgets, deviations and review status across the entire organisation.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 7. UX-ИССЛЕДОВАНИЕ ===== -->
+      <section class="case-section fade-in">
+        <h2>UX research</h2>
+        <p class="case-text">I conducted qualitative UX research: 12 moderated sessions with managers and HR directors. I first explored their current process and expectations, then used an interactive prototype to test the key scenarios. This revealed which terms, actions and budget states needed clarification.</p>
+
+        <div class="research-table-wrap">
+          <table class="research-table">
+            <thead>
+              <tr>
+                <th>Frequency</th>
+                <th>Observation</th>
+                <th>Design response</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Frequency"><span class="research-table__score">10/12</span><span class="research-table__unit">participants</span></td>
+                <td data-label="Observation">An unclear term or an ambiguous action</td>
+                <td data-label="Design response">Simplified the language and made actions explicit.</td>
+              </tr>
+              <tr>
+                <td data-label="Frequency"><span class="research-table__score">8/12</span><span class="research-table__unit">participants</span></td>
+                <td data-label="Observation">Could not interpret “quartile” or the employee’s position in the pay band</td>
+                <td data-label="Design response">Replaced the term with a visual scale.</td>
+              </tr>
+              <tr>
+                <td data-label="Frequency"><span class="research-table__score">8/12</span><span class="research-table__unit">participants</span></td>
+                <td data-label="Observation">Questioned where the budget came from and what each state meant</td>
+                <td data-label="Design response">Separated budget states and displayed the remaining amount.</td>
+              </tr>
+              <tr>
+                <td data-label="Frequency"><span class="research-table__score">5/12</span><span class="research-table__unit">participants</span></td>
+                <td data-label="Observation">Needed the employee’s salary-change history</td>
+                <td data-label="Design response">Added dates and amounts for previous reviews.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== 8. ПРАВИЛА ПЕРЕСМОТРА ===== -->
+      <section class="case-section fade-in">
+        <h2>Review rules</h2>
+        <p class="case-text">C&amp;B configures deadlines, budget, participants and salary-change constraints. HR and managers can access the rules directly within the workflow.</p>
+      </section>
+
+      <!-- IMAGE: Review rules -->
+      <div class="case-image fade-in">
+        <img src="img/mts-mass-review-rules.png" width="2880" height="1754" loading="lazy" alt="Company-wide salary review — rules and parameters for C&B" style="width:100%;height:auto;border-radius:20px;">
+      </div>
+
+      <!-- ===== 9. СТАТУС ПЕРЕСМОТРА ===== -->
+      <section class="case-section fade-in">
+        <h2>Review status</h2>
+        <p class="case-text">HR and C&amp;B see the current stage, budget allocation across the organisation and managers who have not taken action. Managers immediately understand what is complete and what to do next.</p>
+      </section>
+
+      <!-- IMAGE: Review status -->
+      <div class="case-image fade-in">
+        <img src="img/mts-mass-review-status-budget.png" width="1920" height="1422" loading="lazy" alt="Company-wide salary review — stages, budget progress and stalled managers" style="width:100%;height:auto;border-radius:20px;">
+      </div>
+
+      <!-- ===== 10. РАСПРЕДЕЛЕНИЕ БЮДЖЕТА ===== -->
+      <section class="case-section fade-in">
+        <h2>Budget allocation</h2>
+        <p class="case-text">Funds cascade from C&amp;B to divisions, teams and employees. Managers allocate them manually or automatically, see the remaining balance and move directly to salary decisions.</p>
+      </section>
+
+      <!-- IMAGE: Budget allocation -->
+      <div class="case-image fade-in">
+        <img src="img/mts-mass-review-flow.png" width="2880" height="1620" loading="lazy" alt="Company-wide salary review — allocating budget between teams" style="width:100%;height:auto;border-radius:20px;">
+      </div>
+
+      <!-- ===== 11. ИЗМЕНЕНИЕ ОКЛАДОВ ===== -->
+      <section class="case-section fade-in">
+        <h2>Salary decisions</h2>
+        <p class="case-text">I brought salary, pay band, permitted range, annual increase, KPI, performance review and history into one table. Actions are explicit: raise the salary now, increase the position budget or request an exception.</p>
+
+        <div class="callout">
+          A constraint should explain both the reason and the next available action.
+        </div>
+      </section>
+
+      <!-- IMAGE: Salary decisions -->
+      <div class="case-image fade-in">
+        <img src="img/mts-mass-review-salaries.png" width="2880" height="1620" loading="lazy" alt="Company-wide salary review — employee table and salary decisions" style="width:100%;height:auto;border-radius:20px;">
+      </div>
+
+      <!-- ===== 12. ИСТОРИЯ ИЗМЕНЕНИЙ ===== -->
+      <section class="case-section fade-in">
+        <h2>Change history</h2>
+        <p class="case-text">I made every financial change traceable: the author, affected employee, previous and new values, amount and timestamp are visible. Search and filters help HR and C&amp;B reconstruct the review and quickly find a specific action.</p>
+      </section>
+
+      <!-- IMAGE: Change history -->
+      <div class="case-image fade-in">
+        <img src="img/mts-mass-review-history.png" width="2880" height="1620" loading="lazy" alt="Company-wide salary review — searchable budget and salary change history" style="width:100%;height:auto;border-radius:20px;">
+      </div>
+
+      <!-- ===== 13. РЕЗУЛЬТАТЫ ===== -->
+      <section class="case-section fade-in">
+        <h2>Outcomes</h2>
+        <p class="case-text">I designed an end-to-end company-wide salary review product for MTS, from rule configuration and budget allocation to salary decisions and completion tracking.</p>
+
+        <ul>
+          <li>Budget became transparent at every level of the organisation: allocated, distributed, spent and remaining amounts are visible.</li>
+          <li>HR and C&amp;B can see the stage of every division and identify managers where the process has stalled.</li>
+          <li>Managers get the context needed for each employee and do not miss people whose salary has not been reviewed for a long time.</li>
+          <li>Insights from 12 research sessions became concrete product changes: clearer language, visual pay bands, explicit budget states and an action history.</li>
+        </ul>
+
+        <p class="case-text">I brought the product to an agreed, development-ready scope, covering roles and permissions, complex states, autosave, confirmations, organisational changes, notifications, onboarding and analytics.</p>
+      </section>
+
+    </article>
+
+    <!-- Back to the MTS product family -->
+    <section class="next-case container--narrow fade-in">
+      <div class="next-case__label">Other products in the suite</div>
+      <p class="next-case__hook">Company-wide salary review is one of four HR services. Return to the overview to explore My Team, Requests and Pulse.</p>
+      <a href="case_mts.html#services" class="next-case__link">All MTS HR services →</a>
+    </section>
+
+  </main>
+
+  <!-- Fullscreen mockup viewer -->
+  <div class="mockup-lightbox" id="mockupLightbox" role="dialog" aria-modal="true" aria-label="Fullscreen mockup view" aria-hidden="true" hidden>
+    <button class="mockup-lightbox__close" id="mockupLightboxClose" type="button" aria-label="Close fullscreen view">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="mockup-lightbox__stage" id="mockupLightboxStage">
+      <img class="mockup-lightbox__image" id="mockupLightboxImage" alt="">
+    </div>
+    <div class="mockup-lightbox__caption" id="mockupLightboxCaption"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-copy">&copy; 2026 Timur Shuvaev</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/timur-shuvaev-a99b221b2/" target="_blank">LinkedIn</a>
+        <a href="https://t.me/easybreezu" target="_blank">Telegram</a>
+        <a href="mailto:Lunatik125@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+
+    // Scroll progress
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('scrollProgress').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    });
+    // Fade-in
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+    document.querySelector('.case-hero')?.classList.add('visible');
+
+    // Reference carousel
+    document.querySelectorAll('[data-carousel-track]').forEach(track => {
+      const id = track.dataset.carouselTrack;
+      const prev = document.querySelector(`[data-carousel-prev="${id}"]`);
+      const next = document.querySelector(`[data-carousel-next="${id}"]`);
+
+      const step = () => {
+        const slide = track.querySelector('.carousel__slide');
+        return slide ? slide.getBoundingClientRect().width + 10 : track.clientWidth * 0.88;
+      };
+      const updateControls = () => {
+        if (prev) prev.disabled = track.scrollLeft <= 4;
+        if (next) next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      };
+      const move = direction => track.scrollBy({ left: direction * step(), behavior: 'smooth' });
+
+      prev?.addEventListener('click', () => move(-1));
+      next?.addEventListener('click', () => move(1));
+      track.addEventListener('scroll', () => requestAnimationFrame(updateControls), { passive: true });
+      track.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          move(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+      });
+      window.addEventListener('resize', updateControls);
+      updateControls();
+    });
+
+    // Fullscreen mockup viewer
+    const lightbox = document.getElementById('mockupLightbox');
+    const lightboxImage = document.getElementById('mockupLightboxImage');
+    const lightboxCaption = document.getElementById('mockupLightboxCaption');
+    const lightboxClose = document.getElementById('mockupLightboxClose');
+    const lightboxStage = document.getElementById('mockupLightboxStage');
+    let activeMockup = null;
+    let closeTimer = null;
+
+    function openMockup(image) {
+      if (closeTimer) clearTimeout(closeTimer);
+      activeMockup = image;
+      lightboxImage.src = image.currentSrc || image.src;
+      lightboxImage.alt = image.alt;
+      lightboxCaption.textContent = image.alt;
+      lightbox.hidden = false;
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('mockup-lightbox-open');
+      requestAnimationFrame(() => lightbox.classList.add('is-open'));
+      lightboxClose.focus({ preventScroll: true });
+    }
+
+    function closeMockup() {
+      if (lightbox.hidden) return;
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('mockup-lightbox-open');
+      closeTimer = setTimeout(() => {
+        lightbox.hidden = true;
+        lightboxImage.removeAttribute('src');
+      }, 180);
+      activeMockup?.focus({ preventScroll: true });
+    }
+
+    document.querySelectorAll('.case-image > img, .carousel__slide img').forEach(image => {
+      image.classList.add('zoomable-mockup');
+      image.tabIndex = 0;
+      image.setAttribute('role', 'button');
+      image.setAttribute('aria-label', `Открыть на весь экран: ${image.alt}`);
+      image.addEventListener('click', () => openMockup(image));
+      image.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openMockup(image);
+        }
+      });
+    });
+
+    lightboxClose.addEventListener('click', closeMockup);
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox || event.target === lightboxStage || event.target === lightboxImage) closeMockup();
+    });
+    document.addEventListener('keydown', event => {
+      if (lightbox.hidden) return;
+      if (event.key === 'Escape') closeMockup();
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        lightboxClose.focus();
+      }
+    });
+  </script>
+
+</body>
+</html>

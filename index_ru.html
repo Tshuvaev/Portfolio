@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тимур Шуваев — Продуктовый дизайнер</title>
+  <meta name="description" content="Тимур Шуваев — Senior Product Designer. Проектирую сервисы для реального мира. МТС, SOLmate, fintech.">
+  <meta property="og:title" content="Тимур Шуваев — Продуктовый дизайнер">
+  <meta property="og:description" content="Senior Product Designer. 6+ лет в дизайне, 13+ в IT.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f4">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    /* ===== RESET ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      color-scheme: light;
+      /* Cursor.com exact tokens — light */
+      --bg: #f7f7f4;
+      --text: #26251e;
+      --text-sec: rgba(38, 37, 30, 0.6);
+      --text-faint: rgba(38, 37, 30, 0.4);
+      --border: rgba(38, 37, 30, 0.1);
+      --border-bright: rgba(38, 37, 30, 0.15);
+      --accent: #f54e00;
+      --card: #f2f1ed;
+      --card-hover: #ebeae5;
+      --btn-bg: #26251e;
+      --btn-fg: #ffffff;
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.12);
+
+      /* Typography */
+      --font: 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+
+      /* Spacing — Cursor uses 10px grid (g1=10, g2=20, g3=30...) */
+      --g1: 10px;
+      --g2: 20px;
+      --g3: 30px;
+      --g4: 40px;
+      --g5: 50px;
+      --g6: 60px;
+      --g8: 80px;
+      --g10: 100px;
+      --g12: 120px;
+
+      /* Radius — Cursor uses very small radii */
+      --radius: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-pill: 9999px;
+
+      /* Site header */
+      --header-h: 50px;
+    }
+
+    /* Dark theme: чистый чёрный — в цвет фона портрета на титульной кейса */
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #000000;
+      --text: #f7f7f4;
+      --text-sec: rgba(247, 247, 244, 0.62);
+      --text-faint: rgba(247, 247, 244, 0.4);
+      --border: rgba(247, 247, 244, 0.1);
+      --border-bright: rgba(247, 247, 244, 0.16);
+      --accent: #f54e00;
+      --card: #141414;
+      --card-hover: #1d1d1d;
+      --btn-bg: #f7f7f4;
+      --btn-fg: #000000;
+      --success: #4ade80;
+      --success-bg: rgba(74, 222, 128, 0.14);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    /* Масштаб сайта 125% на десктопе */
+    @media (min-width: 1025px) {
+      html { zoom: 1.25; }
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 var(--g5);
+    }
+
+    /* ===== HEADER — cursor style ===== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      width: 100%;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 var(--g5);
+    }
+
+    .header-logo {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-logo svg {
+      width: 20px;
+      height: 20px;
+      opacity: 0.85;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .header-nav a {
+      font-size: 14px;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      transition: background 150ms ease;
+    }
+
+    .header-nav a:hover {
+      background: var(--card);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .badge-available {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--success);
+      background: var(--success-bg);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .badge-wip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: rgba(245, 78, 0, 0.12);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .btn-header {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--btn-fg);
+      background: var(--btn-bg);
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      transition: opacity 150ms ease;
+    }
+
+    .btn-header:hover { opacity: 0.8; }
+
+    /* ===== THEME TOGGLE ===== */
+    .theme-toggle {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-sec);
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .theme-toggle svg { width: 16px; height: 16px; }
+
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+
+    [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    /* Mobile menu toggle */
+    .menu-toggle {
+      display: none;
+      padding: 6px;
+      color: var(--text);
+    }
+
+    .menu-toggle svg { width: 20px; height: 20px; }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--bg);
+      padding: var(--g3);
+      flex-direction: column;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--g6);
+    }
+
+    .mobile-menu nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--g2);
+    }
+
+    .mobile-menu nav a {
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding-block: var(--g12) var(--g8); /* боковые отступы остаются от .container */
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 3.8vw, 52px);
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      max-width: 900px;
+    }
+
+    .hero-title span {
+      color: var(--text-sec);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--text-sec);
+      margin-top: var(--g2);
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--g1);
+      margin-top: var(--g4);
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--btn-fg);
+      background: var(--btn-bg);
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      transition: opacity 150ms ease;
+    }
+
+    .btn-primary:hover { opacity: 0.8; }
+
+    .btn-primary svg { width: 16px; height: 16px; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--text-sec);
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      transition: color 150ms ease;
+    }
+
+    .btn-ghost:hover { color: var(--text); }
+
+    /* ===== BIO TAGS ===== */
+    .bio-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: var(--g3);
+    }
+
+    .bio-tag {
+      font-size: 13px;
+      color: var(--text-sec);
+      background: var(--card);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* ===== COMPANIES (logo cards like Cursor "trusted by") ===== */
+    .companies {
+      padding-block: var(--g6);
+      border-top: 1px solid var(--border);
+    }
+
+    .companies-label {
+      font-size: 14px;
+      color: var(--text-sec);
+      margin-bottom: var(--g3);
+    }
+
+    .companies-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--g1);
+    }
+
+    .company-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      min-height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--g2) var(--g3);
+      transition: background 200ms ease;
+    }
+
+    .company-card:hover { background: var(--card-hover); }
+
+    .company-card img {
+      max-height: 40px;
+      max-width: 75%;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .company-card .logo-dark { display: none; }
+    [data-theme="dark"] .company-card .logo-light { display: none; }
+    [data-theme="dark"] .company-card .logo-dark { display: block; }
+
+    /* ===== FEATURES / BENTO — cursor-style sections ===== */
+    .features {
+      padding-block: var(--g8);
+    }
+
+    .features-label {
+      font-size: 14px;
+      color: var(--text-sec);
+      margin-bottom: var(--g1);
+    }
+
+    .features-title {
+      font-size: clamp(22px, 2.5vw, 32px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--g5);
+    }
+
+    /* Cursor-style media card */
+    .media-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: background 200ms ease;
+      cursor: pointer;
+      display: block;
+    }
+
+    .media-card:hover {
+      background: var(--card-hover);
+    }
+
+    .media-card__text {
+      padding: var(--g3);
+    }
+
+    .media-card__label {
+      font-size: 12px;
+      color: var(--text-faint);
+      margin-bottom: 4px;
+    }
+
+    .media-card__title {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .media-card__desc {
+      font-size: 14px;
+      color: var(--text-sec);
+      line-height: 1.5;
+    }
+
+    .media-card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      color: var(--text-sec);
+      margin-top: var(--g1);
+      transition: color 150ms ease;
+    }
+
+    .media-card:hover .media-card__link {
+      color: var(--text);
+    }
+
+    /* Interactive window inside card — mimics Cursor IDE preview */
+    .window {
+      background: var(--bg);
+      border-radius: var(--radius);
+      margin: 0 var(--g1) var(--g1);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .window__bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot--r { background: #ff5f57; }
+    .dot--y { background: #febc2e; }
+    .dot--g { background: #28c840; }
+
+    .window__bar-title {
+      font-size: 11px;
+      color: var(--text-faint);
+      margin-left: 6px;
+    }
+
+    .window__body {
+      padding: var(--g3);
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .placeholder {
+      width: 100%;
+      min-height: 220px;
+      border: 1.5px dashed var(--border-bright);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-faint);
+      font-size: 13px;
+    }
+
+    .placeholder svg {
+      width: 28px;
+      height: 28px;
+      opacity: 0.3;
+    }
+
+    /* Grid layout for cases */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--g1);
+    }
+
+    .cases-grid .media-card--full {
+      grid-column: 1 / -1;
+    }
+
+    /* ===== STATS STRIP (cursor "trusted by" style) ===== */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--g1);
+      margin-top: var(--g2);
+    }
+
+    .stat {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: var(--g3);
+    }
+
+    .stat__number {
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat__label {
+      font-size: 13px;
+      color: var(--text-sec);
+    }
+
+    /* ===== SKILLS ===== */
+    .skills {
+      padding-block: var(--g8);
+      border-top: 1px solid var(--border);
+    }
+
+    .skills-title {
+      font-size: clamp(22px, 2.5vw, 32px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--g3);
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--card);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      transition: background 150ms ease;
+    }
+
+    .skill:hover { background: var(--card-hover); }
+
+    /* ===== CTA BOTTOM (cursor "Try Cursor now" style) ===== */
+    .cta-bottom {
+      padding-block: var(--g10);
+      text-align: center;
+    }
+
+    .cta-bottom h2 {
+      font-size: clamp(22px, 3vw, 36px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--g3);
+    }
+
+    /* ===== FOOTER — cursor style: columns of links ===== */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: var(--g5) 0 var(--g3);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-faint);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: var(--g3);
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-faint);
+      transition: color 150ms ease;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    /* ===== FADE IN ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .container { padding: 0 var(--g2); }
+      .header-inner { padding: 0 var(--g2); }
+      .header-nav { display: none; }
+      .header-right .badge-available { display: none; }
+      .menu-toggle { display: block; }
+
+      .hero { padding: var(--g8) 0 var(--g5); }
+
+      .cases-grid { grid-template-columns: 1fr; }
+      .cases-grid .media-card--full { grid-column: span 1; }
+
+      .stats { grid-template-columns: 1fr; }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: var(--g2);
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .companies-grid { grid-template-columns: repeat(2, 1fr); }
+      .company-card { min-height: 72px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+
+/* ===== LANGUAGE SWITCH ===== */
+.lang-switch { display:inline-flex;align-items:center;gap:5px;margin-right:5px;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--text-faint);white-space:nowrap; }
+.lang-switch a { padding:5px 3px;color:var(--text-faint);transition:color 150ms ease; }
+.lang-switch a:hover { color:var(--text); }
+.lang-switch a[aria-current="page"] { color:var(--text); }
+.lang-switch span { opacity:.45; }
+@media (max-width:480px){.lang-switch{margin-right:1px}.lang-switch a{padding:5px 2px}}
+</style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-inner container">
+      <a href="index_ru.html" class="header-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M6 12h12"/></svg>
+        Тимур Шуваев
+      </a>
+
+      <nav class="header-nav">
+        <a href="#cases">Кейсы</a>
+        <a href="#skills">Навыки</a>
+        <a href="https://www.linkedin.com/in/timur-shuvaev-a99b221b2/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://t.me/easybreezu" target="_blank" rel="noopener">Telegram</a>
+      </nav>
+
+      <div class="header-right">
+        <span class="badge-available">
+          <span class="badge-dot"></span>
+          Доступен
+        </span>
+        <nav class="lang-switch" aria-label="Язык"><a href="index_ru.html" lang="ru" aria-current="page">RU</a><span aria-hidden="true">/</span><a href="index.html" lang="en">ENG</a></nav>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Переключить тему">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </button>
+        <a href="https://t.me/easybreezu" class="btn-header" target="_blank">Написать</a>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Меню">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <span style="font-size:14px;font-weight:500;">Тимур Шуваев</span>
+      <button onclick="toggleMenu()" aria-label="Закрыть">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <nav>
+      <a href="#cases" onclick="toggleMenu()">Кейсы</a>
+      <a href="#skills" onclick="toggleMenu()">Навыки</a>
+      <a href="https://www.linkedin.com/in/timur-shuvaev-a99b221b2/" target="_blank">LinkedIn</a>
+      <a href="https://t.me/easybreezu" target="_blank">Telegram</a>
+      <a href="mailto:Lunatik125@gmail.com">Почта</a>
+    </nav>
+    <div style="margin-top:auto;">
+      <span class="badge-available"><span class="badge-dot"></span>Доступен к работе</span>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero container fade-in">
+      <h1 class="hero-title">
+        Тимур Шуваев, продуктовый дизайнер, проектирую сервисы для реального мира, <span>а&nbsp;не&nbsp;для&nbsp;презентаций.</span>
+      </h1>
+      <p class="hero-sub">Fintech, B2B SaaS, HR-tech, mobile banking.</p>
+
+      <div class="hero-actions">
+        <a href="https://t.me/easybreezu" target="_blank" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.07-.2c-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.06-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.49 1.02-.74 3.98-1.73 6.63-2.87 7.97-3.44 3.8-1.58 4.59-1.86 5.1-1.87.11 0 .37.03.54.17.14.12.18.28.2.45-.01.06.01.24 0 .38z"/></svg>
+          Написать в Telegram
+        </a>
+        <a href="mailto:Lunatik125@gmail.com" class="btn-ghost">Lunatik125@gmail.com →</a>
+      </div>
+
+      <div class="bio-tags">
+        <span class="bio-tag">6+ лет в дизайне</span>
+        <span class="bio-tag">13+ лет в IT</span>
+        <span class="bio-tag">Работаю с хаосом</span>
+        <span class="bio-tag">Data-driven</span>
+        <span class="bio-tag">Design Systems</span>
+      </div>
+    </section>
+
+    <!-- ===== COMPANIES ===== -->
+    <section class="companies container fade-in">
+      <div class="companies-label">Работал с</div>
+      <div class="companies-grid">
+        <div class="company-card"><img src="img/logo/mts.png" alt="МТС"></div>
+        <div class="company-card"><img src="img/logo/solmate.png" alt="SOLmate"></div>
+        <div class="company-card"><img src="img/logo/cboss.png" alt="CBOSS"></div>
+        <div class="company-card">
+          <img class="logo-light" src="img/logo/lavkalavka.png" alt="Lavkalavka">
+          <img class="logo-dark" src="img/logo/lavkalavka-dark.png" alt="Lavkalavka">
+        </div>
+        <div class="company-card"><img src="img/logo/hivechat.png" alt="HiveChat"></div>
+      </div>
+    </section>
+
+    <!-- ===== CASES ===== -->
+    <section class="features container" id="cases">
+
+      <div class="fade-in">
+        <div class="features-label">Кейсы</div>
+        <h2 class="features-title">Избранные проекты</h2>
+      </div>
+
+      <div class="cases-grid">
+
+        <!-- Case 1 — МТС (full width) -->
+        <a href="case_mts_ru.html" class="media-card media-card--full fade-in">
+          <div class="media-card__text">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+              <div class="media-card__label">МТС · Senior Product Designer · 2022–2026</div>
+              <span class="badge-wip">Кейс</span>
+            </div>
+            <div class="media-card__title">HR-сервисы, бюджетирование и массовый пересмотр зарплат</div>
+            <div class="media-card__desc">Проектирую внутренние сервисы для тысяч сотрудников: управление штатом, бюджеты команд и оргструктура. Внутри — подробный кейс создания нового продукта для массового пересмотра и 12 UX-исследований.</div>
+          </div>
+          <div class="window">
+            <div class="window__bar">
+              <span class="dot dot--r"></span>
+              <span class="dot dot--y"></span>
+              <span class="dot dot--g"></span>
+              <span class="window__bar-title">МТС HR Dashboard</span>
+            </div>
+            <div class="window__body" style="padding:0;">
+              <img src="img/mts-onboarding.webp" data-dark="img/mts-onboarding-dark.webp" alt="МТС HR Dashboard — дашборд «Мои подчинённые»" style="width:100%;height:auto;display:block;">
+            </div>
+          </div>
+        </a>
+
+        <!-- Case 2 — SOLmate -->
+        <a href="case_sol_ru.html" class="media-card fade-in">
+          <div class="media-card__text">
+            <div class="media-card__label">SOLmate · UI/UX Designer · 2019–2022</div>
+            <div class="media-card__title">Необанк для Южной Африки — 1,35 млн+ установок</div>
+            <div class="media-card__desc">Полный цикл дизайна: необанк-кошелёк, KYC, платежи, карты, лендинг. iOS + Android. 100K+ активных пользователей.</div>
+          </div>
+          <div style="padding:0 var(--g1) var(--g1);">
+            <img src="img/white/solmate-hero.webp" data-dark="img/dark/solmate-hero.webp" alt="SOLmate — Mobile App" style="width:100%;border-radius:var(--radius);display:block;">
+          </div>
+          <div class="media-card__text">
+            <span class="media-card__link">Смотреть кейс →</span>
+          </div>
+        </a>
+
+        <!-- Coming soon slot -->
+        <div class="media-card fade-in" style="opacity:0.5;cursor:default;">
+          <div class="media-card__text">
+            <div class="media-card__label">Скоро</div>
+            <div class="media-card__title">Новый кейс</div>
+            <div class="media-card__desc">Зарезервировано для следующего проекта.</div>
+          </div>
+          <div style="flex:1;"></div>
+          <div class="media-card__text">
+            <span class="media-card__link" style="color:var(--text-faint);">Coming soon</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Stats -->
+      <div class="stats fade-in">
+        <div class="stat">
+          <div class="stat__number">80M+</div>
+          <div class="stat__label">пользователей в продуктах МТС</div>
+        </div>
+        <div class="stat">
+          <div class="stat__number">6+</div>
+          <div class="stat__label">лет в продуктовом дизайне</div>
+        </div>
+        <div class="stat">
+          <div class="stat__number">2</div>
+          <div class="stat__label">рынка: Россия и Южная Африка</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section class="skills container fade-in" id="skills">
+      <h2 class="skills-title">Навыки</h2>
+      <div class="skills-grid">
+        <span class="skill">Figma</span>
+        <span class="skill">Design Systems</span>
+        <span class="skill">Prototyping</span>
+        <span class="skill">UX Research</span>
+        <span class="skill">Mobile (iOS/Android)</span>
+        <span class="skill">Fintech UX</span>
+        <span class="skill">Dev Handoff</span>
+        <span class="skill">Cross-functional teams</span>
+        <span class="skill">B2B SaaS</span>
+        <span class="skill">HR-tech</span>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-bottom container fade-in">
+      <h2>Давайте работать вместе.</h2>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://t.me/easybreezu" target="_blank" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.07-.2c-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.06-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.49 1.02-.74 3.98-1.73 6.63-2.87 7.97-3.44 3.8-1.58 4.59-1.86 5.1-1.87.11 0 .37.03.54.17.14.12.18.28.2.45-.01.06.01.24 0 .38z"/></svg>
+          Написать в Telegram
+        </a>
+        <a href="mailto:Lunatik125@gmail.com" class="btn-ghost">Lunatik125@gmail.com →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-copy">&copy; 2026 Тимур Шуваев</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/timur-shuvaev-a99b221b2/" target="_blank">LinkedIn</a>
+        <a href="https://dribbble.com/waterflo" target="_blank">Dribbble</a>
+        <a href="https://t.me/easybreezu" target="_blank">Telegram</a>
+        <a href="mailto:Lunatik125@gmail.com">Почта</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Подмена картинок по теме: src = светлая, data-dark = тёмная
+    function applyThemeImages() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.querySelectorAll('img[data-dark]').forEach(img => {
+        if (!img.dataset.light) img.dataset.light = img.getAttribute('src');
+        const want = dark ? img.dataset.dark : img.dataset.light;
+        if (img.getAttribute('src') !== want) img.setAttribute('src', want);
+      });
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      applyThemeImages();
+    }
+
+    applyThemeImages();
+
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+      document.body.style.overflow = document.getElementById('mobileMenu').classList.contains('open') ? 'hidden' : '';
+    }
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+    document.querySelector('.hero')?.classList.add('visible');
+  </script>
+
+</body>
+</html>

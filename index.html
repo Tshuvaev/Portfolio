@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Тимур Шуваев — Продуктовый дизайнер</title>
-  <meta name="description" content="Тимур Шуваев — Senior Product Designer. Проектирую сервисы для реального мира. МТС, SOLmate, fintech.">
-  <meta property="og:title" content="Тимур Шуваев — Продуктовый дизайнер">
-  <meta property="og:description" content="Senior Product Designer. 6+ лет в дизайне, 13+ в IT.">
+  <title>Timur Shuvaev — Product Designer</title>
+  <meta name="description" content="Timur Shuvaev — Senior Product Designer. I design products for the real world. MTS, SOLmate, fintech.">
+  <meta property="og:title" content="Timur Shuvaev — Product Designer">
+  <meta property="og:description" content="Senior Product Designer. 6+ years in design, 13+ in IT.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -688,7 +688,15 @@
     @media (max-width: 480px) {
       .hero-actions { flex-direction: column; align-items: flex-start; }
     }
-  </style>
+
+/* ===== LANGUAGE SWITCH ===== */
+.lang-switch { display:inline-flex;align-items:center;gap:5px;margin-right:5px;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--text-faint);white-space:nowrap; }
+.lang-switch a { padding:5px 3px;color:var(--text-faint);transition:color 150ms ease; }
+.lang-switch a:hover { color:var(--text); }
+.lang-switch a[aria-current="page"] { color:var(--text); }
+.lang-switch span { opacity:.45; }
+@media (max-width:480px){.lang-switch{margin-right:1px}.lang-switch a{padding:5px 2px}}
+</style>
 </head>
 <body>
 
@@ -697,12 +705,12 @@
     <div class="header-inner container">
       <a href="index.html" class="header-logo">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M6 12h12"/></svg>
-        Тимур Шуваев
+        Timur Shuvaev
       </a>
 
       <nav class="header-nav">
-        <a href="#cases">Кейсы</a>
-        <a href="#skills">Навыки</a>
+        <a href="#cases">Cases</a>
+        <a href="#skills">Skills</a>
         <a href="https://www.linkedin.com/in/timur-shuvaev-a99b221b2/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://t.me/easybreezu" target="_blank" rel="noopener">Telegram</a>
       </nav>
@@ -710,14 +718,15 @@
       <div class="header-right">
         <span class="badge-available">
           <span class="badge-dot"></span>
-          Доступен
+          Available
         </span>
-        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Переключить тему">
+        <nav class="lang-switch" aria-label="Language"><a href="index_ru.html" lang="ru">RU</a><span aria-hidden="true">/</span><a href="index.html" lang="en" aria-current="page">ENG</a></nav>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
         </button>
-        <a href="https://t.me/easybreezu" class="btn-header" target="_blank">Написать</a>
-        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Меню">
+        <a href="https://t.me/easybreezu" class="btn-header" target="_blank">Contact</a>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="4" y1="7" x2="20" y2="7"/>
             <line x1="4" y1="12" x2="20" y2="12"/>
@@ -731,22 +740,22 @@
   <!-- Mobile menu -->
   <div class="mobile-menu" id="mobileMenu">
     <div class="mobile-menu-header">
-      <span style="font-size:14px;font-weight:500;">Тимур Шуваев</span>
-      <button onclick="toggleMenu()" aria-label="Закрыть">
+      <span style="font-size:14px;font-weight:500;">Timur Shuvaev</span>
+      <button onclick="toggleMenu()" aria-label="Close">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
         </svg>
       </button>
     </div>
     <nav>
-      <a href="#cases" onclick="toggleMenu()">Кейсы</a>
-      <a href="#skills" onclick="toggleMenu()">Навыки</a>
+      <a href="#cases" onclick="toggleMenu()">Cases</a>
+      <a href="#skills" onclick="toggleMenu()">Skills</a>
       <a href="https://www.linkedin.com/in/timur-shuvaev-a99b221b2/" target="_blank">LinkedIn</a>
       <a href="https://t.me/easybreezu" target="_blank">Telegram</a>
-      <a href="mailto:Lunatik125@gmail.com">Почта</a>
+      <a href="mailto:Lunatik125@gmail.com">Email</a>
     </nav>
     <div style="margin-top:auto;">
-      <span class="badge-available"><span class="badge-dot"></span>Доступен к работе</span>
+      <span class="badge-available"><span class="badge-dot"></span>Open to work</span>
     </div>
   </div>
 
@@ -755,22 +764,22 @@
     <!-- ===== HERO ===== -->
     <section class="hero container fade-in">
       <h1 class="hero-title">
-        Тимур Шуваев, продуктовый дизайнер, проектирую сервисы для реального мира, <span>а&nbsp;не&nbsp;для&nbsp;презентаций.</span>
+        I’m Timur Shuvaev, a product designer building services for the real world, <span>not&nbsp;just&nbsp;presentations.</span>
       </h1>
       <p class="hero-sub">Fintech, B2B SaaS, HR-tech, mobile banking.</p>
 
       <div class="hero-actions">
         <a href="https://t.me/easybreezu" target="_blank" class="btn-primary">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.07-.2c-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.06-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.49 1.02-.74 3.98-1.73 6.63-2.87 7.97-3.44 3.8-1.58 4.59-1.86 5.1-1.87.11 0 .37.03.54.17.14.12.18.28.2.45-.01.06.01.24 0 .38z"/></svg>
-          Написать в Telegram
+          Message me on Telegram
         </a>
         <a href="mailto:Lunatik125@gmail.com" class="btn-ghost">Lunatik125@gmail.com →</a>
       </div>
 
       <div class="bio-tags">
-        <span class="bio-tag">6+ лет в дизайне</span>
-        <span class="bio-tag">13+ лет в IT</span>
-        <span class="bio-tag">Работаю с хаосом</span>
+        <span class="bio-tag">6+ years in design</span>
+        <span class="bio-tag">13+ years in IT</span>
+        <span class="bio-tag">I bring order to complexity</span>
         <span class="bio-tag">Data-driven</span>
         <span class="bio-tag">Design Systems</span>
       </div>
@@ -778,9 +787,9 @@
 
     <!-- ===== COMPANIES ===== -->
     <section class="companies container fade-in">
-      <div class="companies-label">Работал с</div>
+      <div class="companies-label">Selected clients and teams</div>
       <div class="companies-grid">
-        <div class="company-card"><img src="img/logo/mts.png" alt="МТС"></div>
+        <div class="company-card"><img src="img/logo/mts.png" alt="MTS"></div>
         <div class="company-card"><img src="img/logo/solmate.png" alt="SOLmate"></div>
         <div class="company-card"><img src="img/logo/cboss.png" alt="CBOSS"></div>
         <div class="company-card">
@@ -795,56 +804,56 @@
     <section class="features container" id="cases">
 
       <div class="fade-in">
-        <div class="features-label">Кейсы</div>
-        <h2 class="features-title">Избранные проекты</h2>
+        <div class="features-label">Cases</div>
+        <h2 class="features-title">Selected work</h2>
       </div>
 
       <div class="cases-grid">
 
-        <!-- Case 1 — МТС (full width, кейс в работе — без перехода) -->
-        <div class="media-card media-card--full fade-in" style="cursor:default;">
+        <!-- Case 1 — MTS (full width) -->
+        <a href="case_mts.html" class="media-card media-card--full fade-in">
           <div class="media-card__text">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
-              <div class="media-card__label">МТС · Senior Product Designer · 2022–2026</div>
-              <span class="badge-wip">В работе</span>
+              <div class="media-card__label">MTS · Senior Product Designer · 2022–2026</div>
+              <span class="badge-wip">Case study</span>
             </div>
-            <div class="media-card__title">HR-сервисы и бюджетирование для крупнейшего телекома</div>
-            <div class="media-card__desc">Проектирую внутренние сервисы для тысяч сотрудников: управление штатом, бюджеты команд, оргструктура. Выстроил дизайн-ревью и pipeline от прототипа до продакшена.</div>
+            <div class="media-card__title">HR services, workforce budgeting and company-wide salary review</div>
+            <div class="media-card__desc">I design internal services used by thousands of employees: workforce management, team budgets and organisational structure. The case includes a new company-wide salary review product and insights from 12 moderated research sessions.</div>
           </div>
           <div class="window">
             <div class="window__bar">
               <span class="dot dot--r"></span>
               <span class="dot dot--y"></span>
               <span class="dot dot--g"></span>
-              <span class="window__bar-title">МТС HR Dashboard</span>
+              <span class="window__bar-title">MTS HR Dashboard</span>
             </div>
             <div class="window__body" style="padding:0;">
-              <img src="img/mts-onboarding.webp" data-dark="img/mts-onboarding-dark.webp" alt="МТС HR Dashboard — дашборд «Мои подчинённые»" style="width:100%;height:auto;display:block;">
+              <img src="img/mts-onboarding.webp" data-dark="img/mts-onboarding-dark.webp" alt="MTS HR Dashboard — My Team dashboard" style="width:100%;height:auto;display:block;">
             </div>
           </div>
-        </div>
+        </a>
 
         <!-- Case 2 — SOLmate -->
         <a href="case_sol.html" class="media-card fade-in">
           <div class="media-card__text">
             <div class="media-card__label">SOLmate · UI/UX Designer · 2019–2022</div>
-            <div class="media-card__title">Необанк для Южной Африки — 1,35 млн+ установок</div>
-            <div class="media-card__desc">Полный цикл дизайна: необанк-кошелёк, KYC, платежи, карты, лендинг. iOS + Android. 100K+ активных пользователей.</div>
+            <div class="media-card__title">A neobank for South Africa — 1.35M+ installs</div>
+            <div class="media-card__desc">End-to-end design: neobank wallet, KYC, payments, cards and landing page. iOS + Android. 100K+ active users.</div>
           </div>
           <div style="padding:0 var(--g1) var(--g1);">
             <img src="img/white/solmate-hero.webp" data-dark="img/dark/solmate-hero.webp" alt="SOLmate — Mobile App" style="width:100%;border-radius:var(--radius);display:block;">
           </div>
           <div class="media-card__text">
-            <span class="media-card__link">Смотреть кейс →</span>
+            <span class="media-card__link">View case study →</span>
           </div>
         </a>
 
         <!-- Coming soon slot -->
         <div class="media-card fade-in" style="opacity:0.5;cursor:default;">
           <div class="media-card__text">
-            <div class="media-card__label">Скоро</div>
-            <div class="media-card__title">Новый кейс</div>
-            <div class="media-card__desc">Зарезервировано для следующего проекта.</div>
+            <div class="media-card__label">Coming soon</div>
+            <div class="media-card__title">New case study</div>
+            <div class="media-card__desc">Reserved for the next project.</div>
           </div>
           <div style="flex:1;"></div>
           <div class="media-card__text">
@@ -858,15 +867,15 @@
       <div class="stats fade-in">
         <div class="stat">
           <div class="stat__number">80M+</div>
-          <div class="stat__label">пользователей в продуктах МТС</div>
+          <div class="stat__label">users across MTS products</div>
         </div>
         <div class="stat">
           <div class="stat__number">6+</div>
-          <div class="stat__label">лет в продуктовом дизайне</div>
+          <div class="stat__label">years in product design</div>
         </div>
         <div class="stat">
           <div class="stat__number">2</div>
-          <div class="stat__label">рынка: Россия и Южная Африка</div>
+          <div class="stat__label">markets: Russia and South Africa</div>
         </div>
       </div>
 
@@ -874,7 +883,7 @@
 
     <!-- ===== SKILLS ===== -->
     <section class="skills container fade-in" id="skills">
-      <h2 class="skills-title">Навыки</h2>
+      <h2 class="skills-title">Skills</h2>
       <div class="skills-grid">
         <span class="skill">Figma</span>
         <span class="skill">Design Systems</span>
@@ -891,11 +900,11 @@
 
     <!-- ===== CTA ===== -->
     <section class="cta-bottom container fade-in">
-      <h2>Давайте работать вместе.</h2>
+      <h2>Let’s work together.</h2>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
         <a href="https://t.me/easybreezu" target="_blank" class="btn-primary">
           <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.07-.2c-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.06-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.49 1.02-.74 3.98-1.73 6.63-2.87 7.97-3.44 3.8-1.58 4.59-1.86 5.1-1.87.11 0 .37.03.54.17.14.12.18.28.2.45-.01.06.01.24 0 .38z"/></svg>
-          Написать в Telegram
+          Message me on Telegram
         </a>
         <a href="mailto:Lunatik125@gmail.com" class="btn-ghost">Lunatik125@gmail.com →</a>
       </div>
@@ -906,12 +915,12 @@
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container footer-inner">
-      <span class="footer-copy">&copy; 2026 Тимур Шуваев</span>
+      <span class="footer-copy">&copy; 2026 Timur Shuvaev</span>
       <div class="footer-links">
         <a href="https://www.linkedin.com/in/timur-shuvaev-a99b221b2/" target="_blank">LinkedIn</a>
         <a href="https://dribbble.com/waterflo" target="_blank">Dribbble</a>
         <a href="https://t.me/easybreezu" target="_blank">Telegram</a>
-        <a href="mailto:Lunatik125@gmail.com">Почта</a>
+        <a href="mailto:Lunatik125@gmail.com">Email</a>
       </div>
     </div>
   </footer>
